@@ -1,0 +1,37 @@
+project_id = "apoqnlowtgiugublylan"
+
+[functions.parse-bank-statement]
+verify_jwt = false
+
+[functions.firmyn-ai]
+verify_jwt = false
+
+[functions.parse-screenshot-transaction]
+verify_jwt = false
+
+[functions.send-whatsapp-reminder]
+verify_jwt = false
+
+[functions.extract-document-data]
+verify_jwt = false
+
+[functions.ai-insights]
+verify_jwt = false
+
+[functions.grant-match]
+verify_jwt = false
+
+[functions.verify-cin]
+verify_jwt = false
+
+[functions.invite-users]
+verify_jwt = false
+
+[functions.confirm-payment]
+verify_jwt = false
+
+[functions.payroll-reminders]
+verify_jwt = false
+
+[functions.notify-stakeholder]
+verify_jwt = false

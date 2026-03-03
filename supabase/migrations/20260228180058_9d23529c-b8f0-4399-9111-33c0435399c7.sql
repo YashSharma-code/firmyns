@@ -1,0 +1,1 @@
+ALTER TYPE public.document_entity ADD VALUE IF NOT EXISTS 'compliance';

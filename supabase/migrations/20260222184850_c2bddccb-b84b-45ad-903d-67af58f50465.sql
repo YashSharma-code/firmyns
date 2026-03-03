@@ -1,0 +1,1 @@
+ALTER TABLE public.milestones ADD COLUMN IF NOT EXISTS depends_on uuid REFERENCES public.milestones(id);
