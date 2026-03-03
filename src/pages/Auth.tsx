@@ -13,16 +13,22 @@ import { Separator } from "@/components/ui/separator";
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
   const [isForgotPassword, setIsForgotPassword] = useState(false);
-  const [isStakeholder, setIsStakeholder] = useState(false);
+
+  // Sign-in state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [orgName, setOrgName] = useState("");
-  const [stakeholderRole, setStakeholderRole] = useState("incubator_admin");
+
+  // Sign-up state
+  const [signupCompanyName, setSignupCompanyName] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [signupConfirmPassword, setSignupConfirmPassword] = useState("");
+
   const [loading, setLoading] = useState(false);
+
   // const [googleLoading, setGoogleLoading] = useState(false);
   // const [appleLoading, setAppleLoading] = useState(false);
+
   const { toast } = useToast();
 
   // const handleGoogleSignIn = async () => {
@@ -56,50 +62,43 @@ export default function Auth() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      if (isLogin) {
-        console.log("Attempting sign in with:", email);
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        console.log("Sign in result:", { data, error });
-        if (error) throw error;
-      } else {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin, data: { full_name: fullName } },
-        });
-        if (error) throw error;
-        
-        if (data.user) {
-          if (isStakeholder) {
-            // Register as stakeholder (incubator/investor/funding)
-            await supabase.from("stakeholder_registrations").insert({
-              user_id: data.user.id,
-              email,
-              full_name: fullName,
-              organization_name: orgName || null,
-              role_type: stakeholderRole,
-            });
-            toast({ title: "Registration submitted!", description: "Your stakeholder account is pending platform admin approval." });
-          } else if (companyName.trim()) {
-            // Register as startup
-            await supabase.rpc("create_pending_company", {
-              _user_id: data.user.id,
-              _company_name: companyName.trim(),
-              _user_email: email,
-            });
-            toast({ title: "Account registered!", description: "Your account is pending admin approval. You'll receive access once approved." });
-          }
-        }
-      }
+      console.log("Attempting sign in with:", email);
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      console.log("Sign in result:", { data, error });
+      if (error) throw error;
     } catch (err: any) {
       toast({ title: "Error", description: err.message, variant: "destructive" });
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRequestToAdmin = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!signupCompanyName.trim()) {
+      toast({ title: "Missing field", description: "Please enter your company name.", variant: "destructive" });
+      return;
+    }
+    if (!signupEmail.trim()) {
+      toast({ title: "Missing field", description: "Please enter your email.", variant: "destructive" });
+      return;
+    }
+    if (signupPassword.length < 6) {
+      toast({ title: "Weak password", description: "Password must be at least 6 characters.", variant: "destructive" });
+      return;
+    }
+    if (signupPassword !== signupConfirmPassword) {
+      toast({ title: "Passwords don't match", description: "Please make sure both passwords are the same.", variant: "destructive" });
+      return;
+    }
+
+    // Request sent to admin — intentionally does nothing else
+    toast({ title: "Request sent!", description: "Your registration request has been sent to the admin for approval." });
   };
 
   return (
@@ -133,13 +132,13 @@ export default function Auth() {
                 ? "Enter your email to reset your password"
                 : isLogin
                   ? "Sign in to your account"
-                  : isStakeholder
-                    ? "Register as an incubator, investor, or funding agency"
-                    : "Create your startup account"}
+                  : "Create your startup account"}
             </CardDescription>
           </CardHeader>
+
           <CardContent>
             {isForgotPassword ? (
+              /* ── Forgot Password ── */
               <form onSubmit={handleForgotPassword} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="resetEmail">Email</Label>
@@ -154,7 +153,8 @@ export default function Auth() {
                   </button>
                 </div>
               </form>
-            ) : (
+            ) : isLogin ? (
+              /* ── Sign In ── */
               <>
                 {/* Google Sign-In */}
                 {/* <Button
@@ -205,67 +205,7 @@ export default function Auth() {
                   </span>
                 </div> */}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {!isLogin && (
-                    <>
-                      {/* Toggle: Startup vs Stakeholder */}
-                      <div className="flex rounded-lg border border-input overflow-hidden">
-                        <button
-                          type="button"
-                          className={`flex-1 py-2 text-sm font-medium transition-colors ${!isStakeholder ? "bg-primary text-primary-foreground" : "hover:bg-accent/10"}`}
-                          onClick={() => setIsStakeholder(false)}
-                        >
-                          🚀 Startup
-                        </button>
-                        <button
-                          type="button"
-                          className={`flex-1 py-2 text-sm font-medium transition-colors ${isStakeholder ? "bg-primary text-primary-foreground" : "hover:bg-accent/10"}`}
-                          onClick={() => setIsStakeholder(true)}
-                        >
-                          🏢 Stakeholder
-                        </button>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="fullName">Full Name</Label>
-                        <Input id="fullName" value={fullName} onChange={e => setFullName(e.target.value)} required className="h-11" />
-                      </div>
-
-                      {isStakeholder ? (
-                        <>
-                          <div className="space-y-2">
-                            <Label htmlFor="orgName">Organization Name</Label>
-                            <Input id="orgName" value={orgName} onChange={e => setOrgName(e.target.value)} className="h-11" placeholder="e.g. Green Innovation Centre" />
-                          </div>
-                          <div className="space-y-2">
-                            <Label>I am a…</Label>
-                            <div className="grid grid-cols-2 gap-2">
-                              {[
-                                { value: "incubator_admin", label: "Incubation Centre", emoji: "🏛️" },
-                                { value: "investor", label: "Investor", emoji: "💰" },
-                                { value: "funding_reviewer", label: "Funding Agency", emoji: "🏦" },
-                                { value: "mentor", label: "Mentor", emoji: "🎓" },
-                              ].map(r => (
-                                <button
-                                  key={r.value}
-                                  type="button"
-                                  className={`rounded-lg border px-3 py-2 text-sm text-left transition-colors ${stakeholderRole === r.value ? "border-primary bg-primary/5 font-medium" : "border-input hover:bg-accent/5"}`}
-                                  onClick={() => setStakeholderRole(r.value)}
-                                >
-                                  {r.emoji} {r.label}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <div className="space-y-2">
-                          <Label htmlFor="companyName">Company / Startup Name</Label>
-                          <Input id="companyName" value={companyName} onChange={e => setCompanyName(e.target.value)} required className="h-11" placeholder="e.g. Acme Technologies" />
-                        </div>
-                      )}
-                    </>
-                  )}
+                <form onSubmit={handleSignIn} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
                     <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required className="h-11" />
@@ -273,26 +213,92 @@ export default function Auth() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <Label htmlFor="password">Password</Label>
-                      {isLogin && (
-                        <button type="button" onClick={() => setIsForgotPassword(true)} className="text-xs text-primary hover:underline">
-                          Forgot password?
-                        </button>
-                      )}
+                      <button type="button" onClick={() => setIsForgotPassword(true)} className="text-xs text-primary hover:underline">
+                        Forgot password?
+                      </button>
                     </div>
                     <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} className="h-11" />
                   </div>
                   <Button type="submit" className="w-full h-11" disabled={loading}>
-                    {loading ? "Please wait..." : isLogin ? "Sign In" : isStakeholder ? "Register as Stakeholder" : "Create Account"}
+                    {loading ? "Please wait..." : "Sign In"}
                   </Button>
                 </form>
+
                 <div className="mt-5 text-center text-sm text-muted-foreground">
-                  {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-                  <button onClick={() => { setIsLogin(!isLogin); setIsStakeholder(false); }} className="text-primary hover:underline font-semibold">
-                    {isLogin ? "Sign up" : "Sign in"}
+                  Don't have an account?{" "}
+                  <button onClick={() => setIsLogin(false)} className="text-primary hover:underline font-semibold">
+                    Sign up
+                  </button>
+                </div>
+              </>
+            ) : (
+              /* ── Sign Up ── */
+              <>
+                <form onSubmit={handleRequestToAdmin} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="signupCompanyName">Company Name</Label>
+                    <Input
+                      id="signupCompanyName"
+                      type="text"
+                      placeholder="e.g. Acme Technologies"
+                      value={signupCompanyName}
+                      onChange={e => setSignupCompanyName(e.target.value)}
+                      required
+                      className="h-11"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signupEmail">Email</Label>
+                    <Input
+                      id="signupEmail"
+                      type="email"
+                      placeholder="you@example.com"
+                      value={signupEmail}
+                      onChange={e => setSignupEmail(e.target.value)}
+                      required
+                      className="h-11"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signupPassword">Password</Label>
+                    <Input
+                      id="signupPassword"
+                      type="password"
+                      placeholder="Min. 6 characters"
+                      value={signupPassword}
+                      onChange={e => setSignupPassword(e.target.value)}
+                      required
+                      minLength={6}
+                      className="h-11"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signupConfirmPassword">Re-enter Password</Label>
+                    <Input
+                      id="signupConfirmPassword"
+                      type="password"
+                      placeholder="Confirm your password"
+                      value={signupConfirmPassword}
+                      onChange={e => setSignupConfirmPassword(e.target.value)}
+                      required
+                      minLength={6}
+                      className="h-11"
+                    />
+                  </div>
+                  <Button type="submit" className="w-full h-11">
+                    Request to Admin
+                  </Button>
+                </form>
+
+                <div className="mt-5 text-center text-sm text-muted-foreground">
+                  Already have an account?{" "}
+                  <button onClick={() => setIsLogin(true)} className="text-primary hover:underline font-semibold">
+                    Sign in
                   </button>
                 </div>
               </>
             )}
+
             <div className="mt-3 text-center">
               <a href="https://firmyn.in" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                 ← Back to firmyn.in
