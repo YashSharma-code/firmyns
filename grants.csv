@@ -1,0 +1,2 @@
+id,company_id,project_id,donor_name,grant_name,sanctioned_amount,start_date,end_date,notes,created_at
+c1b2c3d4-0001-4000-8000-000000000001,a1b2c3d4-0001-4000-8000-000000000001,b1b2c3d4-0001-4000-8000-000000000001,General Insurance Corporation of India (GIC Re),GIC Re CSR Grant – ReVive Solar,100000000.00,2025-07-01,2028-06-30,Ref: GIC-HO/CSR/ReViveSolar/24/2025-26. 5 instalments: 25/25/25/15/10%.,2026-02-10 16:07:17.117414+00

@@ -1,0 +1,5 @@
+id,company_id,parent_project_id,code,name,type,funding_source,budget_total,start_date,end_date,status,created_at,updated_at,duration_months,funding_type
+b1b2c3d4-0001-4000-8000-000000000001,a1b2c3d4-0001-4000-8000-000000000001,,REVIVE-GIC-2025,ReVive Solar: Sustainable Recovery & Recycling of End-of-Life Solar PV Modules,csr,GIC Re CSR Initiative,100000000.00,2025-07-01,2028-06-30,active,2026-02-10 16:07:17.117414+00,2026-02-10 16:07:17.117414+00,48,other
+9f13e369-b981-45f3-8402-5e0cb61985e3,6ca0726a-2f0b-4dc6-988e-7240130ef578,,,Paid Up Capital,capital,,0.00,,,active,2026-03-09 20:15:34.693447+00,2026-03-09 20:15:34.693447+00,48,other
+c84c56d6-3a8d-4295-90ed-0129ff4c2e58,9eec49b5-4af6-4401-8d74-035b0d362b0a,,,Paid Up Capital,capital,,0.00,,,active,2026-03-09 20:15:34.693447+00,2026-03-09 20:15:34.693447+00,48,other
+732d6160-62c8-4894-93cc-cb27b176ba92,a1b2c3d4-0001-4000-8000-000000000001,,,Paid Up Capital,capital,,0.00,,,active,2026-03-09 20:15:34.693447+00,2026-03-09 20:15:34.693447+00,48,other

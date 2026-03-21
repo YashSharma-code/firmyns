@@ -1,0 +1,1 @@
+id,company_id,invoice_id,description,hsn_sac,quantity,rate,taxable_value,gst_rate,gst_amount,line_total,created_at

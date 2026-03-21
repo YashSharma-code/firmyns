@@ -1,0 +1,1 @@
+id,company_id,challan_number,challan_date,customer_id,invoice_id,challan_type,place_of_supply,vehicle_number,transport_mode,transporter_name,status,notes,created_at,updated_at

@@ -1,0 +1,1 @@
+id,company_id,expense_payment_id,vendor_id,expense_id,project_id,grant_id,tranche_id,invoice_number,invoice_date,po_reference,payment_amount,payment_date,payment_mode,bank_reference,status,confirmation_token,confirmation_deadline,confirmed_at,confirmed_by_name,receipt_document_id,alert_days,created_at,updated_at

@@ -1,0 +1,1 @@
+id,company_id,employee_id,employee_name,grant_date,options_granted,strike_price,vesting_start,cliff_months,vesting_months,vesting_schedule,exercised,status,created_at

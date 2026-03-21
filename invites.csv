@@ -1,0 +1,3 @@
+id,email,company_id,company_name,token,invited_by,expires_at,created_at,accepted
+a806d272-d8e8-4387-ac3c-d60d2c9f7bb1,tan23des@gmail.com,a1b2c3d4-0001-4000-8000-000000000001,Wattcycle Sustainable Solutions Private Limited,cf0979ab-57f5-430c-a95c-dd9312130ea3,6f8cec8c-4591-475a-b5f1-d2c7259a2cf8,2026-03-10 07:45:40.725+00,2026-03-08 07:45:40.838462+00,t
+960b06f8-25a8-46c7-bfc7-c204624bebc3,b24119@students.iitmandi.ac.in,a1b2c3d4-0001-4000-8000-000000000001,Wattcycle Sustainable Solutions Private Limited,87dc9c12-2ab8-4797-a183-e7d37312ae18,6f8cec8c-4591-475a-b5f1-d2c7259a2cf8,2026-03-10 07:55:08.782+00,2026-03-08 07:55:08.942213+00,t

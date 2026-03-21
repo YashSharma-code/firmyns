@@ -1,0 +1,3 @@
+id,key,value,description,updated_by,updated_at
+3a71b535-2488-407b-9c86-3cff40d413b7,retention_days,90,Days before soft-deleted documents are permanently removed,,2026-02-15 19:21:38.029023+00
+ba027d8c-3587-448b-ab69-5db902bf5258,platform_name,Firmyn,Platform display name,,2026-02-15 19:21:38.029023+00

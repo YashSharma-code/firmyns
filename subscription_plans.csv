@@ -1,0 +1,5 @@
+id,name,display_name,price_monthly,max_users,storage_gb,monthly_credits,daily_credits,daily_credits_monthly_cap,ai_queries_monthly,max_projects,features,is_active,sort_order,created_at
+8211978a-b9e8-4feb-9d2e-92dac0a6b635,starter,Starter,0,3,0.5,100,5,30,20,1,"{""sso"": false, ""support"": ""community"", ""data_room"": false, ""audit_export"": false, ""compliance_modules"": ""basic""}",t,1,2026-02-28 05:58:53.173098+00
+fc23ed9b-a679-4a6d-9ae5-805f02b68eb7,growth,Growth,1999,10,5,1000,15,450,200,5,"{""sso"": false, ""support"": ""email_48h"", ""data_room"": false, ""audit_export"": true, ""compliance_modules"": ""all""}",t,2,2026-02-28 05:58:53.173098+00
+ba5a3b33-efa2-4f0d-b322-a279fbb57164,scale,Scale,5999,30,25,5000,50,1500,1000,-1,"{""sso"": false, ""support"": ""priority_12h"", ""data_room"": true, ""audit_export"": true, ""compliance_modules"": ""all_with_alerts""}",t,3,2026-02-28 05:58:53.173098+00
+157a10a0-e630-475d-a55a-61aff18c64ff,enterprise,Enterprise,0,-1,-1,-1,-1,-1,-1,-1,"{""sso"": true, ""support"": ""dedicated_csm"", ""data_room"": true, ""audit_export"": true, ""compliance_modules"": ""all_custom""}",t,4,2026-02-28 05:58:53.173098+00

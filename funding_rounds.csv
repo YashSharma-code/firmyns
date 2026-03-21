@@ -1,0 +1,2 @@
+id,company_id,round_name,round_type,date,pre_money_valuation,amount_raised,post_money_valuation,notes,created_at,is_non_dilutive
+d0bfa38e-64a1-4877-849a-1451314c6082,a1b2c3d4-0001-4000-8000-000000000001,CSR Grant,grant,2025-11-03,0,100000000,100000000,,2026-02-12 12:30:39.004254+00,t

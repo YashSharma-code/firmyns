@@ -1,0 +1,1 @@
+id,company_id,credit_note_number,credit_note_date,customer_id,invoice_id,reason,place_of_supply,gst_type,taxable_value,gst_amount,total_amount,cgst_amount,sgst_amount,igst_amount,status,notes,created_at,updated_at

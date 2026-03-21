@@ -1,0 +1,1 @@
+id,company_id,contributor_type,name,email,role_description,start_date,end_date,is_active,agreement_document_id,equity_percentage_promised,vesting_duration_months,vesting_frequency,cliff_months,vesting_start_date,notes,created_at,updated_at

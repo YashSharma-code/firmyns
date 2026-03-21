@@ -1,0 +1,3 @@
+id,company_id,funding_round_id,shareholder_name,shareholder_type,share_type,shares,percentage,investment_amount,date,notes,created_at
+08564e91-532f-4d13-afde-19e9e5b796aa,a1b2c3d4-0001-4000-8000-000000000001,,Priyanka Kajal,founder,equity,9500,95,95000,2025-06-17,,2026-02-12 12:26:30.329698+00
+ac871430-7b3b-41a2-a56e-bea334046f17,a1b2c3d4-0001-4000-8000-000000000001,,Atul Dhar,founder,equity,500,5,5000,2025-06-17,,2026-02-12 12:29:49.909107+00

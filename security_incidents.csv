@@ -1,0 +1,1 @@
+id,company_id,reported_by,incident_type,severity,title,description,affected_systems,affected_users_count,discovery_time,reported_to_cert_in,cert_in_reference,status,resolution_notes,resolved_at,created_at,updated_at

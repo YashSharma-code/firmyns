@@ -1,0 +1,1 @@
+id,company_id,purchase_request_id,vendor_id,quotation_ref,amount,gst_amount,total_amount,delivery_timeline,payment_terms,warranty_terms,notes,status,created_at

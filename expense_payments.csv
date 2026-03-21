@@ -1,0 +1,1 @@
+id,company_id,expense_id,payment_date,amount,method,reference,notes,created_at,proof_document_id,payment_type,bank_account_id,is_voided,voided_at,voided_by,void_reason,vendor_id,project_id,budget_head_id

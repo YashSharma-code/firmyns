@@ -1,0 +1,2 @@
+id,company_id,user_id,whatsapp_number,whatsapp_enabled,muted_categories,created_at,updated_at
+abb936bf-ef09-4650-82d3-c17eaf7088b1,a1b2c3d4-0001-4000-8000-000000000001,6f8cec8c-4591-475a-b5f1-d2c7259a2cf8,+917875307000,t,{},2026-02-16 10:53:50.470423+00,2026-02-16 10:53:49.834+00

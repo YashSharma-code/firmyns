@@ -1,0 +1,2 @@
+id,company_id,employee_id,previous_salary,new_salary,previous_basic,new_basic,previous_hra,new_hra,previous_special_allowance,new_special_allowance,effective_date,reason,approved_by,is_applied,created_at,updated_at
+d02fd90c-a683-4e74-9691-3d2aca081a9b,a1b2c3d4-0001-4000-8000-000000000001,795edf62-3855-4073-865c-8b8e9315e691,8000,10000,4000,5000,2000,2000,2000,3000,2026-01-01,Appraisal,,f,2026-03-09 20:02:52.009084+00,2026-03-09 20:02:52.009084+00

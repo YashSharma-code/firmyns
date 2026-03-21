@@ -1,0 +1,2 @@
+id,company_id,location_name,location_type,full_address,state,state_code,contact_person,contact_email,contact_phone,is_primary_registered,gstin,gst_registration_type,gst_registration_date,gst_jurisdiction,gst_username,gst_filing_frequency,is_active,created_at,updated_at
+3d03c4bc-566a-46f6-bb42-54bdce9e623e,a1b2c3d4-0001-4000-8000-000000000001,Factory,factory,"PLOT NO.A­206, MIDC KAGAL­HATKANANGALE FIVE * INDUSTRIAL AREA, KOLHAPUR, MIDC KOLHAPUR416237",Maharashtra,27,,,,f,,,,,,monthly,t,2026-02-13 13:28:17.219525+00,2026-02-13 13:28:17.219525+00

@@ -1,0 +1,2 @@
+id,company_id,account_name,bank_name,account_number,ifsc,opening_balance,current_balance,is_primary,created_at
+4b6a102e-6e4d-49f4-adee-2ab59dd97ae7,a1b2c3d4-0001-4000-8000-000000000001,Wattcycle ICICI Bank,ICICI Bank,045105002256,ICIC0000451,22105870,6458140,f,2026-02-12 11:44:18.661179+00

@@ -1,0 +1,1 @@
+id,company_id,project_id,lease_type,lessor_name,contract_value,security_deposit,start_date,end_date,rent_amount,billing_cycle,escalation_percentage,payment_mode,next_due_date,status,notes,created_at,updated_at,location_id

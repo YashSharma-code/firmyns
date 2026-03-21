@@ -1,0 +1,28 @@
+id,entity_type,gst_required,employee_range,state,compliance_name,legal_form_name,category,frequency,due_rule,description,penalty_note,created_at
+e0d7d07a-f2ed-4095-83e9-cd8340b503f0,all,t,,,Monthly tax summary,GSTR-3B,gst,monthly,20th_next_month,Summary return with tax payment,₹50/day late fee + 18% interest,2026-02-15 11:32:49.098415+00
+e58e8707-b70e-4b60-b29b-4da95e44c31c,all,t,,,Monthly outward supplies,GSTR-1,gst,monthly,11th_next_month,Details of outward supplies,₹50/day late fee,2026-02-15 11:32:49.098415+00
+9daf574d-eb77-4dfb-a7a6-d46524785337,all,t,,,Annual GST return,GSTR-9,gst,annual,dec_31,Annual return consolidating all monthly filings,"₹200/day, max 0.5% of turnover",2026-02-15 11:32:49.098415+00
+aab58642-4bb3-4070-bf7d-19a8fd0cb024,all,f,,,Employee tax deposit,TDS Challan 26Q,tds,monthly,7th_next_month,Monthly TDS deposit for non-salary payments,1.5% per month interest,2026-02-15 11:32:49.098415+00
+b52790b9-b748-4b64-9cbe-3d151374f907,all,f,,,Quarterly TDS return,TDS Return 26Q,tds,quarterly,quarter_plus_31,Quarterly TDS return filing,₹200/day late fee,2026-02-15 11:32:49.098415+00
+7b81b539-4bc8-4269-8514-6ae9a453b423,pvt_ltd,f,,,Annual company filing,AOC-4 (Financial Statements),mca,annual,oct_30,Filing of financial statements with ROC,₹100/day penalty,2026-02-15 11:32:49.098415+00
+bf1d19a9-cd34-45d2-abd2-33607584af44,pvt_ltd,f,,,Annual return,MGT-7A (Annual Return),mca,annual,nov_29,Filing of annual return with ROC,₹100/day penalty,2026-02-15 11:32:49.098415+00
+021809f4-826c-4311-9b50-09b52b243443,pvt_ltd,f,,,Director KYC,DIR-3 KYC,mca,annual,sep_30,Annual KYC of all directors,DIN deactivation,2026-02-15 11:32:49.098415+00
+adb13451-6a71-4ff8-bfef-f5e6aec35863,pvt_ltd,f,,,Commencement of business,INC-20A,mca,event,within_180_days,Declaration of commencement of business,Company strike-off risk,2026-02-15 11:32:49.098415+00
+73479cf6-9337-4596-8fe6-af96d439a61d,llp,f,,,LLP annual return,Form 11 (LLP Annual Return),mca,annual,may_30,Annual return for LLP,₹100/day penalty,2026-02-15 11:32:49.098415+00
+a8ed2fbc-c53a-4ab2-979d-da8bcd832ee7,llp,f,,,LLP financial statement,Form 8 (Statement of Accounts),mca,annual,oct_30,Statement of accounts and solvency,₹100/day penalty,2026-02-15 11:32:49.098415+00
+0b1d4eeb-786a-407c-a006-80ce24a81a39,section_8,f,,,Annual company filing,AOC-4 (Financial Statements),mca,annual,oct_30,Filing of financial statements with ROC,₹100/day penalty,2026-02-15 11:32:49.098415+00
+327c53c1-c3cd-435b-8c80-45bf4815e6d0,section_8,f,,,Annual return,MGT-7 (Annual Return),mca,annual,nov_29,Filing of annual return with ROC,₹100/day penalty,2026-02-15 11:32:49.098415+00
+4211f734-7efb-45ce-884b-f53de688c633,all,f,6-20,,PF monthly deposit,EPF Challan,payroll,monthly,15th_next_month,Monthly PF contribution deposit,12% interest + damages,2026-02-15 11:32:49.098415+00
+448e924b-d744-4988-8cf5-ad150e3adf06,all,f,6-20,,ESI monthly deposit,ESI Challan,payroll,monthly,15th_next_month,Monthly ESI contribution deposit,12% interest,2026-02-15 11:32:49.098415+00
+d53d990b-a219-49f7-ac60-2983dab7af96,all,f,20+,,PF monthly deposit,EPF Challan,payroll,monthly,15th_next_month,Monthly PF contribution deposit,12% interest + damages,2026-02-15 11:32:49.098415+00
+7d58333a-d62d-4840-bfef-fbd3e7dcb0ce,all,f,20+,,ESI monthly deposit,ESI Challan,payroll,monthly,15th_next_month,Monthly ESI contribution deposit,12% interest,2026-02-15 11:32:49.098415+00
+0d99a5b9-231e-459c-926f-6a1f615517e4,all,f,1-5,,Professional tax payment,PT Challan,payroll,monthly,last_day_month,Monthly professional tax deposit,Varies by state,2026-02-15 11:32:49.098415+00
+02ad094a-5941-4923-b331-b13e369b9045,all,f,6-20,,Professional tax payment,PT Challan,payroll,monthly,last_day_month,Monthly professional tax deposit,Varies by state,2026-02-15 11:32:49.098415+00
+4b2eb702-d8a8-44e1-9e3a-850b577e49d1,all,f,20+,,Professional tax payment,PT Challan,payroll,monthly,last_day_month,Monthly professional tax deposit,Varies by state,2026-02-15 11:32:49.098415+00
+f93632fe-ca78-4f30-b1ae-ed834c3bc01e,all,f,,,CSR annual report,CSR-2 Annual Report,csr,annual,mar_31,Annual CSR activity report,Board liability,2026-02-15 11:32:49.098415+00
+bfd86cee-d1e8-49ac-ac47-bcd36c013ffd,all,f,,,Income tax return,ITR Filing,general,annual,oct_31,Annual income tax return filing,₹5000 late fee + interest,2026-02-15 11:32:49.098415+00
+aed61093-4fc2-4e98-8b14-38718f2181cb,all,f,,,Tax audit report,Tax Audit (44AB),general,annual,sep_30,Tax audit report if turnover exceeds limit,0.5% of turnover penalty,2026-02-15 11:32:49.098415+00
+30ffa576-3fb3-4935-b7b9-e6315dd31c5f,all,f,,,Advance tax payment Q1,Advance Tax - Q1,tds,quarterly,jun_15,15% of estimated tax liability,1% per month interest,2026-02-15 11:32:49.098415+00
+9b091c44-5d43-4c8b-b2ac-a730ee8c38e4,all,f,,,Advance tax payment Q2,Advance Tax - Q2,tds,quarterly,sep_15,45% of estimated tax liability,1% per month interest,2026-02-15 11:32:49.098415+00
+434ed321-8305-4c0e-8b21-a23ab84670e3,all,f,,,Advance tax payment Q3,Advance Tax - Q3,tds,quarterly,dec_15,75% of estimated tax liability,1% per month interest,2026-02-15 11:32:49.098415+00
+fc335bab-d165-4577-87bc-03bb42dd5f9d,all,f,,,Advance tax payment Q4,Advance Tax - Q4,tds,quarterly,mar_15,100% of estimated tax liability,1% per month interest,2026-02-15 11:32:49.098415+00

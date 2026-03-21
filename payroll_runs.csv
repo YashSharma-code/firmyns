@@ -1,0 +1,2 @@
+id,company_id,payroll_month,status,created_by,finalized_by,finalized_at,created_at,auto_prepared,prepared_at,increment_check_done
+e4d982a8-b6d1-4899-ad26-70fd6cb6df6c,a1b2c3d4-0001-4000-8000-000000000001,2026-07-01,draft,6f8cec8c-4591-475a-b5f1-d2c7259a2cf8,,,2026-02-12 17:49:47.04857+00,f,,f

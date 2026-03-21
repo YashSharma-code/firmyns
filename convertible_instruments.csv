@@ -1,0 +1,1 @@
+id,company_id,instrument_type,investor_name,investment_amount,valuation_cap,discount_percentage,investment_date,interest_rate,maturity_date,status,conversion_trigger,converted_at,converted_round_id,converted_shares,converted_share_price,agreement_document_id,notes,created_at,updated_at
