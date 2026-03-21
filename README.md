@@ -1,6 +1,6 @@
 # 🚀 Firmyn — Startup Operations & Compliance Platform
 
-> **Unified startup operating system for Indian startups** — Finance, Payroll, Governance, Compliance, Ownership, Projects, and AI-powered insights all in one place.
+> **Unified startup operating system for Indian startups** — Finance, Payroll, Governance, Compliance, Ownership, Projects, and AI-powered insights all in one place
 
 [![Built with Vite](https://img.shields.io/badge/Vite-5.x-646CFF?logo=vite)](https://vitejs.dev/)
 [![React 18](https://img.shields.io/badge/React-18.x-61DAFB?logo=react)](https://react.dev/)
