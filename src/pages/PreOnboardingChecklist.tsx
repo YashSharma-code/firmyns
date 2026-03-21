@@ -224,9 +224,9 @@ export default function PreOnboardingChecklist() {
       id: "ai_secrets",
       category: "AI & Intelligence",
       title: "AI model access configured",
-      description: "Lovable AI API key for Gemini models",
+      description: "Gemini API key for Gemini models",
       status: "pass",
-      detail: "LOVABLE_API_KEY secret configured",
+      detail: "GEMINI_API_KEY secret configured",
     });
 
     addCheck({

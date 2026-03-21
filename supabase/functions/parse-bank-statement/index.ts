@@ -16,8 +16,8 @@ serve(async (req) => {
   if (!rl.allowed) return rateLimitResponse(rl.retryAfterMs!, corsHeaders);
 
   try {
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const LOVABLE_API_KEY = process.env.GEMINI_API_KEY;
+    if (!LOVABLE_API_KEY) throw new Error("GEMINI_API_KEY is not configured");
 
     const { fileBase64, mimeType } = await req.json();
     if (!fileBase64) throw new Error("No file data provided");
@@ -42,7 +42,7 @@ Rules:
 - Do NOT wrap the response in markdown code blocks, return raw JSON only`;
 
     const response = await fetch(
-      "https://ai.gateway.lovable.dev/v1/chat/completions",
+      "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       {
         method: "POST",
         headers: {
@@ -50,7 +50,7 @@ Rules:
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+          model: "gemini-2.5-flash",
           messages: [
             { role: "system", content: systemPrompt },
             {

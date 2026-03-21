@@ -18,7 +18,7 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const lovableKey = Deno.env.get("LOVABLE_API_KEY");
+    const lovableKey = process.env.GEMINI_API_KEY;
 
     const authClient = createClient(supabaseUrl, anonKey);
     const { data: { user }, error: authError } = await authClient.auth.getUser(authHeader?.replace("Bearer ", "") ?? "");
@@ -359,11 +359,11 @@ For each scheme, return a JSON object with scheme id as key and scores:
 Return ONLY valid JSON, no markdown. Example:
 {"scheme-id-1": {"objective": 0.7, "activity": 0.5, "beneficiary": 0.6, "exclusion_penalty": 0.0}}`;
 
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "google/gemini-2.5-flash-lite",
+      model: "gemini-2.5-flash",
       messages: [{ role: "user", content: prompt }],
       temperature: 0.1,
     }),
