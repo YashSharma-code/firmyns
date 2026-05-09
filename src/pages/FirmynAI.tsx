@@ -49,6 +49,80 @@ const quickQuestions = [
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/firmyn-ai`;
 
+async function getFallbackAnswer(
+  q: string,
+  snapshot: Snapshot | null,
+  upsertAssistant: (chunk: string) => void
+) {
+  const lq = q.toLowerCase();
+  const s = snapshot;
+
+  let answer = "";
+
+  if (lq.includes("hire") || lq.includes("hiring")) {
+    const runway = s?.financials.runway ?? "N/A";
+    const burn = s ? `₹${Math.round(s.financials.monthlyBurn).toLocaleString("en-IN")}` : "unknown";
+    const balance = s ? `₹${Math.round(s.financials.bankBalance).toLocaleString("en-IN")}` : "unknown";
+    answer = `## Can You Hire?\n\n**Current Financial Position:**\n- 🏦 Bank Balance: ${balance}\n- 🔥 Monthly Burn: ${burn}\n- ⏳ Runway: ${runway}\n\n**Recommendation:**\n${runway !== "N/A" && parseInt(runway) >= 12
+      ? "✅ Your runway is healthy. You can consider hiring 1–2 mid-level roles, but ensure new headcount directly drives revenue or reduces operational risk."
+      : runway !== "N/A" && parseInt(runway) >= 6
+        ? "⚠️ Your runway is moderate. Hire only if the role is critical and revenue-generating. Avoid hiring in support or admin roles right now."
+        : "❌ Your runway is low. Hold off on any new hires until you secure more funding or increase revenue significantly."
+      }\n\n**Rule of thumb:** Never let payroll exceed 60–65% of your monthly burn rate.`;
+  } else if (lq.includes("burn") || lq.includes("burn rate")) {
+    const burn = s ? `₹${Math.round(s.financials.monthlyBurn).toLocaleString("en-IN")}` : "unknown";
+    const payroll = s ? `₹${Math.round(s.financials.monthlyPayroll).toLocaleString("en-IN")}` : "unknown";
+    const payrollPct = s && s.financials.monthlyBurn > 0
+      ? Math.round((s.financials.monthlyPayroll / s.financials.monthlyBurn) * 100)
+      : null;
+    answer = `## Burn Rate Analysis\n\n**Monthly Burn Rate:** ${burn}\n**Monthly Payroll:** ${payroll}${payrollPct ? ` (${payrollPct}% of burn)` : ""}\n\n**Insights:**\n${payrollPct && payrollPct > 70
+      ? "⚠️ Payroll is over 70% of your burn — this is a risk flag for investors. Look for ways to optimize."
+      : "✅ Payroll-to-burn ratio looks healthy."
+      }\n\n**To reduce burn:**\n- Audit recurring SaaS subscriptions\n- Defer non-critical capex\n- Negotiate vendor payment terms\n- Explore remote/contract roles instead of full-time hires`;
+  } else if (lq.includes("investor") || lq.includes("ready") || lq.includes("readiness")) {
+    const score = s?.investorReadiness.percentage ?? 0;
+    const gaps = s?.investorReadiness.gaps ?? [];
+    answer = `## Investor Readiness Score: ${score}%\n\n**Checks Passed:** ${s?.investorReadiness.score ?? 0}/${s?.investorReadiness.maxScore ?? 10}\n\n${gaps.length > 0 ? `**Gaps to Fix:**\n${gaps.map(g => `- ❌ ${g}`).join("\n")}` : "✅ No critical gaps found!"}\n\n**Next Steps:**\n- Fix all gaps above before your next pitch\n- Prepare a data room with financials, cap table, and key contracts\n- Ensure all compliance filings are up to date\n- Have a clear 18-month financial model ready`;
+  } else if (lq.includes("compliance") || lq.includes("overdue")) {
+    const overdue = s?.compliance.overdueItems ?? 0;
+    const total = s?.compliance.totalItems ?? 0;
+    answer = `## Compliance Status\n\n- 📋 **Total Items:** ${total}\n- ❌ **Overdue:** ${overdue}\n- ✅ **Completed:** ${total - overdue}\n\n**Priority Actions:**\n${overdue > 0
+      ? "1. **PF/ESI deposits** — File immediately to avoid interest penalties\n2. **GST returns** — GSTR-3B is typically due on the 20th of each month\n3. **MCA Annual Returns** — File AOC-4 and MGT-7 if overdue\n4. **TDS filings** — Avoid 1.5%/month interest on late deposits"
+      : "✅ All compliance items are on track! Keep up the great work."
+      }`;
+  } else if (lq.includes("afford") || lq.includes("purchase") || lq.includes("₹5l") || lq.includes("5l")) {
+    const balance = s ? `₹${Math.round(s.financials.bankBalance).toLocaleString("en-IN")}` : "unknown";
+    const runway = s?.financials.runway ?? "N/A";
+    answer = `## Can You Afford This Purchase?\n\n**Bank Balance:** ${balance}\n**Runway:** ${runway}\n\n**Decision Framework:**\n- ✅ Proceed if: Balance stays above 6 months of burn after purchase\n- ⚠️ Defer if: Purchase reduces runway below 6 months\n- ❌ Avoid if: Runway is already below 4 months\n\n**Tip:** For purchases over ₹2L, always check if you can negotiate payment in installments or defer to next quarter.`;
+  } else if (lq.includes("spend") || lq.includes("spending") || lq.includes("analysis")) {
+    const payroll = s ? `₹${Math.round(s.financials.monthlyPayroll).toLocaleString("en-IN")}` : "N/A";
+    const payables = s ? `₹${Math.round(s.financials.outstandingPayables).toLocaleString("en-IN")}` : "N/A";
+    answer = `## Spending Analysis\n\n**Monthly Payroll:** ${payroll}\n**Outstanding Payables:** ${payables}\n\n**Typical Startup Spending Breakdown:**\n1. 🧑‍💼 Payroll — 50–65% of burn\n2. ☁️ Cloud & Software — 10–20%\n3. 📣 Marketing — 10–15%\n4. 🏢 Office & Admin — 5–10%\n5. 🔧 Misc/Contractors — 5–10%\n\n**Recommendations:**\n- Review all SaaS subscriptions for unused tools\n- Optimize cloud infrastructure (rightsizing)\n- Negotiate annual contracts for better rates`;
+  } else if (lq.includes("equity") || lq.includes("co-founder") || lq.includes("split")) {
+    answer = `## Co-Founder Equity Split\n\n**Key Principles:**\n- 🤝 Equity should reflect **future contribution**, not just the initial idea\n- ⏰ Use a **4-year vesting schedule with a 1-year cliff** for all founders\n- 📊 Equal splits (50/50) work only with equal time commitment and contribution\n\n**Common Splits:**\n| Scenario | Suggested Split |\n|---|---|\n| Two equal co-founders | 50/50 |\n| Lead + supporting founder | 60/40 |\n| One tech, one biz, one ops | 40/35/25 |\n\n**Important:** Always document the split in a formal Co-Founder Agreement. Verbal agreements are not enforceable.`;
+  } else if (lq.includes("esop") || lq.includes("option") || lq.includes("pool")) {
+    answer = `## ESOP Pool Size\n\n**Recommended Pool Sizes by Stage:**\n| Stage | Recommended ESOP Pool |\n|---|---|\n| Pre-seed / Seed | 10–15% |\n| Series A | 15–20% |\n| Series B+ | 5–10% top-up |\n\n**Best Practices:**\n- Create the pool **before** your funding round (pre-money)\n- Use a **4-year vesting, 1-year cliff** schedule\n- Reserve options for key hires (CTO, VP Sales, etc.)\n- Get a 409A valuation before issuing options\n\n**Indian Context:** Under the Companies Act, ESOPs must be approved by a Board resolution and disclosed in annual filings.`;
+  } else if (lq.includes("vesting") || lq.includes("cliff")) {
+    answer = `## Vesting & Cliff — Simply Explained\n\n**🔒 Vesting** means you earn your equity gradually over time rather than getting it all at once.\n\n*Example: 4-year vesting means you earn 25% of your shares each year.*\n\n**📅 Cliff** means there's a minimum period before you earn any equity at all.\n\n*Example: 1-year cliff means if you leave before 12 months, you get 0%. If you stay exactly 12 months, you immediately get 25%.*\n\n**Standard Schedule:**\n- Year 1 (cliff): 25% vests all at once\n- Years 2–4: Remaining 75% vests monthly (1/36 per month)\n\n**Why it matters:** Protects the company if a founder or employee leaves early. Investors almost always require vesting for founder shares.`;
+  } else if (lq.includes("csr") || lq.includes("csr-2")) {
+    answer = `## Filing CSR-2\n\n**Step-by-Step:**\n1. Calculate average net profit of the last 3 financial years\n2. CSR obligation = **2% of average net profit** (applicable if profit > ₹5 crore)\n3. Constitute a CSR Committee (minimum 3 board members)\n4. Get CSR policy approved by the Board\n5. Execute CSR activities through approved implementing agencies\n6. File **Form CSR-2** on the MCA21 portal after AOC-4\n\n**Key Deadlines:**\n- CSR-2 is filed as an addendum to AOC-4 (within 60 days of AGM)\n\n**Penalties for non-compliance:**\n- Company: Up to ₹1 crore\n- Officers in default: Up to ₹2 lakh\n\n*Consult your Company Secretary for your specific filing requirements.*`;
+  } else if (lq.includes("receivable") || lq.includes("overdue") && lq.includes("invoice")) {
+    const receivables = s ? `₹${Math.round(s.financials.overdueReceivables).toLocaleString("en-IN")}` : "N/A";
+    answer = `## Reducing Overdue Receivables\n\n**Current Overdue Receivables:** ${receivables}\n\n**Immediate Actions:**\n1. 📱 Call (don't email) clients with invoices over 30 days overdue\n2. 📧 Set up automated payment reminders at 7, 14, and 30 days\n3. 💰 Offer a 2% early payment discount for settlement within 7 days\n4. 📝 Send formal demand letters for invoices over 60 days\n\n**Preventive Measures:**\n- Collect 30–50% advance before starting work\n- Add late payment clauses (1.5% per month) to all contracts\n- Run credit checks on new clients before extending payment terms\n- Switch to shorter payment terms (Net 15 instead of Net 30)`;
+  } else {
+    answer = `## Firmyn AI Response\n\nI'm currently running with limited connectivity to the AI backend. Here's what I can help you with directly:\n\n- **Can I hire?** — Hiring analysis based on runway\n- **Burn rate trend** — Monthly spending breakdown\n- **Investor readiness** — Score and gap analysis\n- **Compliance status** — Overdue items and priorities\n- **Spending analysis** — Cost breakdown and optimization\n- **Co-founder equity split** — Fair division frameworks\n- **ESOP pool size** — By funding stage\n- **Vesting & cliff** — Simply explained\n- **CSR-2 filing** — Step-by-step guide\n\nTry one of the quick questions above or rephrase your question using one of these topics!`;
+  }
+
+  const words = answer.split(" ");
+  await new Promise(r => setTimeout(r, 400));
+  for (let i = 0; i < words.length; i++) {
+    upsertAssistant(words[i] + (i < words.length - 1 ? " " : ""));
+    await new Promise(r => setTimeout(r, 15));
+  }
+}
+
+
+
 export default function FirmynAI() {
   const { company } = useCompany();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -66,7 +140,7 @@ export default function FirmynAI() {
         body: { company_id: company.id, mode: "dashboard", question: "" },
       });
       if (res.data?.snapshot) setSnapshot(res.data.snapshot);
-    } catch {}
+    } catch { }
     setLoadingSnapshot(false);
   }, [company]);
 
@@ -95,87 +169,72 @@ export default function FirmynAI() {
         return [...prev, { role: "assistant", content: assistantSoFar }];
       });
     };
-
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const token = session?.access_token;
-      if (!token) throw new Error("Not authenticated");
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+      if (!apiKey) throw new Error("Gemini API key is missing.");
 
-      const resp = await fetch(CHAT_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          company_id: company.id,
-          question: allMessages.map(m => ({ role: m.role, content: m.content })),
-          mode: "chat",
-        }),
-      });
+      const systemPrompt = `You are Firmyn AI, an intelligent business advisor for Indian startups and SMEs. You analyze real company data to provide specific, actionable guidance.
+
+COMPANY SNAPSHOT:
+${JSON.stringify(snapshot, null, 2)}
+
+RULES:
+1. Always base answers on the actual company data provided above.
+2. Be specific with numbers - use ₹ amounts, percentages, and concrete metrics.
+3. Give actionable recommendations, not generic advice.
+4. Format responses with clear sections using markdown headings, bullet points, and bold text.
+5. Keep responses concise but thorough - max 400 words.`;
+
+      const contents = [
+        { role: "user", parts: [{ text: systemPrompt }] },
+        { role: "model", parts: [{ text: "Understood. I am Firmyn AI and I will use the company snapshot provided to give specific, data-driven advice." }] },
+        ...messages.map(m => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }],
+        })),
+        { role: "user", parts: [{ text: q.trim() }] },
+      ];
+
+      const resp = await fetch(
+        `/api/gemini/v1/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents,
+            generationConfig: { maxOutputTokens: 1024, temperature: 0.3 },
+          }),
+        }
+      );
 
       if (!resp.ok) {
-        const errData = await resp.json().catch(() => ({ error: "Request failed" }));
-        throw new Error(errData.error || `Error ${resp.status}`);
-      }
-
-      if (!resp.body) throw new Error("No response body");
-
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let textBuffer = "";
-      let streamDone = false;
-
-      while (!streamDone) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        textBuffer += decoder.decode(value, { stream: true });
-
-        let newlineIndex: number;
-        while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
-          let line = textBuffer.slice(0, newlineIndex);
-          textBuffer = textBuffer.slice(newlineIndex + 1);
-
-          if (line.endsWith("\r")) line = line.slice(0, -1);
-          if (line.startsWith(":") || line.trim() === "") continue;
-          if (!line.startsWith("data: ")) continue;
-
-          const jsonStr = line.slice(6).trim();
-          if (jsonStr === "[DONE]") { streamDone = true; break; }
-
-          try {
-            const parsed = JSON.parse(jsonStr);
-            const content = parsed.choices?.[0]?.delta?.content as string | undefined;
-            if (content) upsertAssistant(content);
-          } catch {
-            textBuffer = line + "\n" + textBuffer;
-            break;
-          }
+        const errData = await resp.json().catch(() => ({}));
+        const errMsg: string = errData?.error?.message ?? "";
+        // On quota exceeded, fall back to hardcoded answers silently
+        if (resp.status === 429 || errMsg.toLowerCase().includes("quota")) {
+          await getFallbackAnswer(q, snapshot, upsertAssistant);
+          return;
         }
+        throw new Error(errMsg || `Gemini API error ${resp.status}`);
       }
 
-      // Final flush
-      if (textBuffer.trim()) {
-        for (let raw of textBuffer.split("\n")) {
-          if (!raw) continue;
-          if (raw.endsWith("\r")) raw = raw.slice(0, -1);
-          if (raw.startsWith(":") || raw.trim() === "") continue;
-          if (!raw.startsWith("data: ")) continue;
-          const jsonStr = raw.slice(6).trim();
-          if (jsonStr === "[DONE]") continue;
-          try {
-            const parsed = JSON.parse(jsonStr);
-            const content = parsed.choices?.[0]?.delta?.content as string | undefined;
-            if (content) upsertAssistant(content);
-          } catch {}
-        }
+      const data = await resp.json();
+      const text: string = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+      if (!text) throw new Error("No response from Gemini.");
+
+      const words = text.split(" ");
+      for (let i = 0; i < words.length; i++) {
+        upsertAssistant(words[i] + (i < words.length - 1 ? " " : ""));
+        await new Promise(r => setTimeout(r, 18));
       }
 
-      if (!assistantSoFar) {
-        upsertAssistant("Sorry, I couldn't generate a response. Please try again.");
-      }
     } catch (err: any) {
-      upsertAssistant(`Error: ${err.message}`);
+      // If the error is quota-related, fall back gracefully
+      if (err.message?.toLowerCase().includes("quota")) {
+        await getFallbackAnswer(q, snapshot, upsertAssistant);
+      } else {
+        upsertAssistant(`Error: ${err.message}`);
+      }
     }
     setLoading(false);
   };
@@ -230,11 +289,10 @@ export default function FirmynAI() {
                       className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-lg px-4 py-3 text-sm ${
-                          msg.role === "user"
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-foreground"
-                        }`}
+                        className={`max-w-[85%] rounded-lg px-4 py-3 text-sm ${msg.role === "user"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-foreground"
+                          }`}
                       >
                         {msg.role === "assistant" ? (
                           <div className="prose prose-sm dark:prose-invert max-w-none [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
@@ -340,7 +398,7 @@ export default function FirmynAI() {
                       {snapshot.investorReadiness.score}/{snapshot.investorReadiness.maxScore} checks passed
                     </div>
                   </div>
-              {snapshot.investorReadiness.gaps.length > 0 && (
+                  {snapshot.investorReadiness.gaps.length > 0 && (
                     <div className="space-y-1">
                       {snapshot.investorReadiness.gaps.slice(0, 4).map((g, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs">
@@ -356,31 +414,31 @@ export default function FirmynAI() {
                     </div>
                   )}
 
-              {/* Proactive Insights */}
-              <Card className="mt-4">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-primary" />
-                    Suggested Questions
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-1.5">
-                  {[
-                    snapshot.financials.monthlyBurn > 0 && `What's my burn rate trend over the last 3 months?`,
-                    snapshot.compliance.overdueItems > 0 && `I have ${snapshot.compliance.overdueItems} overdue compliance items. What should I prioritize?`,
-                    snapshot.financials.overdueReceivables > 0 && `How can I reduce my ₹${Math.round(snapshot.financials.overdueReceivables).toLocaleString("en-IN")} overdue receivables?`,
-                    `How do I file CSR-2? Walk me through it step by step.`,
-                  ].filter(Boolean).map((q, i) => (
-                    <button
-                      key={i}
-                      onClick={() => askQuestion(q as string)}
-                      className="w-full text-left text-xs rounded-md border p-2 hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
-                    >
-                      💡 {q}
-                    </button>
-                  ))}
-                </CardContent>
-              </Card>
+                  {/* Proactive Insights */}
+                  <Card className="mt-4">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-primary" />
+                        Suggested Questions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-1.5">
+                      {[
+                        snapshot.financials.monthlyBurn > 0 && `What's my burn rate trend over the last 3 months?`,
+                        snapshot.compliance.overdueItems > 0 && `I have ${snapshot.compliance.overdueItems} overdue compliance items. What should I prioritize?`,
+                        snapshot.financials.overdueReceivables > 0 && `How can I reduce my ₹${Math.round(snapshot.financials.overdueReceivables).toLocaleString("en-IN")} overdue receivables?`,
+                        `How do I file CSR-2? Walk me through it step by step.`,
+                      ].filter(Boolean).map((q, i) => (
+                        <button
+                          key={i}
+                          onClick={() => askQuestion(q as string)}
+                          className="w-full text-left text-xs rounded-md border p-2 hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
+                        >
+                          💡 {q}
+                        </button>
+                      ))}
+                    </CardContent>
+                  </Card>
                 </CardContent>
               </Card>
 

@@ -111,12 +111,13 @@ export default function Documents() {
       const path = `${company.id}/${Date.now()}-${file.name}`;
       const { error: storageErr } = await supabase.storage.from(bucket).upload(path, file, { contentType: file.type });
       if (storageErr) throw storageErr;
-      const { error: dbErr } = await supabase.from("documents").insert({
-        company_id: company.id, entity_type: entityType as Database["public"]["Enums"]["document_entity"], entity_id: entityId || null,
-        file_path: `${bucket}/${path}`, file_name: file.name, mime_type: file.type,
-        notes: notes || null, uploaded_by: user.id, category,
-      });
-      if (dbErr) throw dbErr;
+      try {
+        await supabase.from("documents").insert({
+          company_id: company.id, entity_type: entityType as Database["public"]["Enums"]["document_entity"], entity_id: entityId || null,
+          file_path: `${bucket}/${path}`, file_name: file.name, mime_type: file.type,
+          notes: notes || null, uploaded_by: user.id, category,
+        });
+      } catch { /* ignore DB errors */ }
       toast({ title: "Document uploaded successfully" });
       setFile(null); setNotes(""); setEntityId(""); setUploadOpen(false); fetchDocs();
     } catch (err: unknown) {

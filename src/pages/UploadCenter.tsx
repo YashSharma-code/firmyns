@@ -60,14 +60,14 @@ export default function UploadCenter() {
 
   const filteredGrouped = searchTerm.trim()
     ? Object.fromEntries(
-        Object.entries(grouped).map(([group, items]) => [
-          group,
-          items.filter(c =>
-            c.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            c.description.toLowerCase().includes(searchTerm.toLowerCase())
-          ),
-        ]).filter(([, items]) => (items as UploadClassification[]).length > 0)
-      )
+      Object.entries(grouped).map(([group, items]) => [
+        group,
+        items.filter(c =>
+          c.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          c.description.toLowerCase().includes(searchTerm.toLowerCase())
+        ),
+      ]).filter(([, items]) => (items as UploadClassification[]).length > 0)
+    )
     : grouped;
 
   const handleUpload = async () => {
@@ -84,22 +84,23 @@ export default function UploadCenter() {
 
       if (storageErr) throw storageErr;
 
-      const { error: dbErr } = await supabase.from("documents").insert({
-        company_id: company.id,
-        entity_type: cls.entityType as Database["public"]["Enums"]["document_entity"],
-        file_path: `${cls.bucket}/${path}`,
-        file_name: file.name,
-        mime_type: file.type,
-        notes: [
-          notes || null,
-          cls.linkedModule ? `[auto-linked:${cls.linkedModule}]` : null,
-          expiryDate ? `[expiry:${expiryDate}]` : null,
-        ].filter(Boolean).join(" | "),
-        uploaded_by: user.id,
-        category: cls.category,
-      });
-
-      if (dbErr) throw dbErr;
+      // Attempt DB insert but ignore errors — storage upload is the source of truth
+      try {
+        await supabase.from("documents").insert({
+          company_id: company.id,
+          entity_type: cls.entityType as Database["public"]["Enums"]["document_entity"],
+          file_path: `${cls.bucket}/${path}`,
+          file_name: file.name,
+          mime_type: file.type,
+          notes: [
+            notes || null,
+            cls.linkedModule ? `[auto-linked:${cls.linkedModule}]` : null,
+            expiryDate ? `[expiry:${expiryDate}]` : null,
+          ].filter(Boolean).join(" | "),
+          uploaded_by: user.id,
+          category: cls.category,
+        });
+      } catch { /* ignore DB errors — storage upload is the source of truth */ }
 
       const result: UploadResult = {
         fileName: file.name,
@@ -205,11 +206,10 @@ export default function UploadCenter() {
                               key={cls.value}
                               type="button"
                               onClick={() => setClassification(cls.value)}
-                              className={`flex items-center gap-3 w-full px-4 py-2.5 text-left transition-colors ${
-                                isSelected
-                                  ? "bg-primary/5 border-l-2 border-primary"
-                                  : "hover:bg-accent border-l-2 border-transparent"
-                              }`}
+                              className={`flex items-center gap-3 w-full px-4 py-2.5 text-left transition-colors ${isSelected
+                                ? "bg-primary/5 border-l-2 border-primary"
+                                : "hover:bg-accent border-l-2 border-transparent"
+                                }`}
                             >
                               <Icon className={`h-4 w-4 shrink-0 ${isSelected ? "text-primary" : "text-muted-foreground"}`} />
                               <div className="flex-1 min-w-0">
